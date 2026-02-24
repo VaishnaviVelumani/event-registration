@@ -155,11 +155,18 @@ const seedEvents = async () => {
 };
 
 const getAllRegistrations = async (req, res) => {
+    const adminPassword = req.headers['x-admin-password'];
+
+    if (!adminPassword || adminPassword !== process.env.ADMIN_PASSWORD) {
+        return res.status(401).json({ error: 'Unauthorized: Admin password required' });
+    }
+
     try {
         const { data: registrations, error } = await supabase
             .from('registrations')
             .select('*')
             .order('date', { ascending: true });
+
 
 
         if (error) throw error;

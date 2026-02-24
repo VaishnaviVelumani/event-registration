@@ -79,8 +79,23 @@
 </head>
 
 <body>
-    <div class="admin-container">
-        <button class="refresh-btn" onclick="fetchRegistrations()">Refresh Data</button>
+    <div class="admin-container" id="passwordSection" style="max-width: 400px; text-align: center;">
+        <h1>Admin Login</h1>
+        <p style="color: #666; margin-bottom: 24px;">Enter password to access dashboard</p>
+        <div class="form-group">
+            <input type="password" id="adminPasswordInput" placeholder="Enter password"
+                style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 16px;">
+        </div>
+        <button class="login-button" onclick="loginAdmin()">Login</button>
+        <button class="login-button secondary-button" style="margin-top: 10px;"
+            onclick="window.location.href='events.html'">Cancel</button>
+    </div>
+
+    <div class="admin-container" id="dashboardSection" style="display: none;">
+        <div style="overflow: hidden; margin-bottom: 20px;">
+            <button class="refresh-btn" style="margin-left: 10px;" onclick="logoutAdmin()">Logout</button>
+            <button class="refresh-btn" onclick="fetchRegistrations()">Refresh Data</button>
+        </div>
         <h1>Registrations Dashboard</h1>
         <p style="color: #666; margin-bottom: 20px;">View and manage all event participants</p>
 
@@ -88,7 +103,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th>ID</th>
+                        <th>S.No</th>
                         <th>Name</th>
                         <th>Register No</th>
                         <th>Event</th>
@@ -107,10 +122,51 @@
     </div>
 
     <script>
+        function loginAdmin() {
+            const password = document.getElementById('adminPasswordInput').value;
+            if (!password) {
+                alert('Please enter a password');
+                return;
+            }
+            sessionStorage.setItem('adminPassword', password);
+            checkAuth();
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('adminPassword');
+            window.location.reload();
+        }
+
+        function checkAuth() {
+            const password = sessionStorage.getItem('adminPassword');
+            if (password) {
+                document.getElementById('passwordSection').style.display = 'none';
+                document.getElementById('dashboardSection').style.display = 'block';
+                fetchRegistrations();
+            } else {
+                document.getElementById('passwordSection').style.display = 'block';
+                document.getElementById('dashboardSection').style.display = 'none';
+            }
+        }
+
         async function fetchRegistrations() {
             const tbody = document.getElementById('registrationsBody');
+            const password = sessionStorage.getItem('adminPassword');
+
             try {
-                const response = await fetch('/api/registrations');
+                const response = await fetch('/api/registrations', {
+                    headers: {
+                        'x-admin-password': password
+                    }
+                });
+
+                if (response.status === 401) {
+                    alert('Incorrect password');
+                    sessionStorage.removeItem('adminPassword');
+                    checkAuth();
+                    return;
+                }
+
                 const data = await response.json();
 
                 tbody.innerHTML = '';
@@ -141,7 +197,7 @@
         }
 
         // Initialize
-        fetchRegistrations();
+        checkAuth();
     </script>
 </body>
 
