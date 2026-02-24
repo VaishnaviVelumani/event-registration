@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Event Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #764ba2;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-cloud {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-local {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .refresh-btn {
+            float: right;
+            padding: 8px 16px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .refresh-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-container">
+        <button class="refresh-btn" onclick="fetchRegistrations()">Refresh Data</button>
+        <h1>Registrations Dashboard</h1>
+        <p style="color: #666; margin-bottom: 20px;">View and manage all event participants</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Register No</th>
+                        <th>Event</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="registrationsBody">
+                    <tr>
+                        <td colspan="5" style="text-align: center;">Loading registrations...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <button class="login-button" style="margin-top: 20px;" onclick="window.location.href='events.html'">Back to
+            Events</button>
+    </div>
+
+    <script>
+        async function fetchRegistrations() {
+            const tbody = document.getElementById('registrationsBody');
+            try {
+                const response = await fetch('/api/registrations');
+                const data = await response.json();
+
+                tbody.innerHTML = '';
+
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No registrations found.</td></tr>';
+                    return;
+                }
+
+                data.forEach((reg, index) => {
+                    const row = document.createElement('tr');
+                    const date = new Date(reg.date).toLocaleString();
+
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td><strong>${reg.name}</strong></td>
+                        <td>${reg.register_number || reg.registerNumber}</td>
+                        <td>${reg.event}</td>
+                        <td>${date}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+            } catch (error) {
+                console.error('Error:', error);
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: red;">Failed to load data.</td></tr>';
+            }
+        }
+
+        // Initialize
+        fetchRegistrations();
+    </script>
+</body>
+
+</html>

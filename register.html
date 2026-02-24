@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration - Event Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-card">
+            <h1>Event Registration</h1>
+            <p class="subtitle">Complete your registration details</p>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerNumber">Register Number</label>
+                    <input type="text" id="registerNumber" name="registerNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="event">Event</label>
+                    <select id="event" name="event" required>
+                        <option value="">Select an event</option>
+                    </select>
+                </div>
+                <button type="submit" class="login-button">Submit</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

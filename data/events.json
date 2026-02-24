@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Tech Innovation Summit",
+    "date": "March 15, 2026",
+    "capacity": 50,
+    "registeredCount": 7
+  },
+  {
+    "id": 2,
+    "name": "Annual Science Fair",
+    "date": "April 22, 2026",
+    "capacity": 30,
+    "registeredCount": 5
+  },
+  {
+    "id": 3,
+    "name": "Cultural Fest 2026",
+    "date": "May 10, 2026",
+    "capacity": 100,
+    "registeredCount": 2
+  }
+]

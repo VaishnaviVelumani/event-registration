@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - Event Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-card success-card">
+            <div class="success-icon">✓</div>
+            <h1>Registration Successful!</h1>
+            <p class="subtitle">Thank you for registering. Your registration has been confirmed.</p>
+            <div id="qrcode" style="display: flex; justify-content: center; margin: 20px 0;"></div>
+            <p class="success-message">Show this QR code at the event entrance.</p>
+            <div id="registrationDetails" style="text-align: left; margin: 20px; font-size: 0.9rem;">
+                <!-- Details injected here -->
+            </div>
+            <div class="button-group" style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="login-button secondary-button" onclick="window.print()">Download Ticket</button>
+                <button class="login-button" onclick="window.location.href='events.html'">Back to Events</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QRCode JS Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('name');
+            const event = params.get('event');
+            const id = params.get('id');
+
+            if (name && event && id) {
+                // Display details
+                const detailsHtml = `
+                    <p><strong>Name:</strong> ${name}</p>
+                    <p><strong>Event:</strong> ${event}</p>
+                    <p><strong>Ref ID:</strong> ${id}</p>
+                `;
+                document.getElementById('registrationDetails').innerHTML = detailsHtml;
+
+                // Human-readable format for the QR code
+                const qrData = `REGISTRATION VERIFIED\nName: ${name}\nEvent: ${event}\nID: ${id}\nStatus: Confirmed`;
+
+                // Generate QR
+                new QRCode(document.getElementById("qrcode"), {
+                    text: qrData,
+                    width: 128,
+                    height: 128
+                });
+            } else {
+                document.getElementById('registrationDetails').innerHTML = "<p>No registration details found.</p>";
+            }
+        });
+    </script>
+</body>
+
+</html>
